@@ -1,0 +1,47 @@
+---
+import { instagramPosts } from "../instagram-feed";
+
+const posts = await instagramPosts();
+
+// a short name for screen readers, which would otherwise read the whole caption
+const label = (caption: string) =>
+  `${caption.length > 100 ? `${caption.slice(0, 100)}…` : caption || "Publicación"} (se abre en Instagram)`;
+---
+
+{
+  posts.length > 0 && (
+    <section id="instagram" class="rule border-t bg-cream-100 px-6 py-20 sm:px-10 sm:py-28 dark:bg-slate-950">
+      <div class="mx-auto max-w-6xl">
+        <p class="marker">En Instagram</p>
+        <h2 class="mt-5 font-display text-4xl leading-[1.08] tracking-tight text-slate-950 sm:text-5xl dark:text-cream-50">
+          Lo último que publicamos.
+        </h2>
+        <ul class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {posts.map((post) => (
+            <li>
+              <a
+                href={post.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label(post.caption)}
+                class="group block"
+              >
+                <img
+                  src={`/instagram/${post.id}.webp`}
+                  alt=""
+                  width={post.width}
+                  height={post.height}
+                  loading="lazy"
+                  class="paper aspect-[4/5] w-full object-cover p-0"
+                />
+                <p class="mt-4 line-clamp-3 font-sans text-sm leading-relaxed text-slate-700 group-hover:underline dark:text-slate-300">
+                  {post.caption || "Ver la publicación en Instagram"}
+                </p>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
